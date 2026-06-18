@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marry Me? - Love Proposal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Blurred Heart Background */
+        body::before {
+            content: '❤️';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 600px;
+            opacity: 0.15;
+            z-index: 1;
+            filter: blur(40px);
+            pointer-events: none;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 80px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 3px solid #ffb6d9;
+        }
+
+        /* Title */
+        .title {
+            font-size: 3.5rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+            animation: titleFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Decorative Hearts */
+        .decorative-hearts {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            letter-spacing: 20px;
+            animation: heartsPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes heartsPulse {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ff85c0;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Button Container */
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff69b4, #ff85c0);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 30px rgba(255, 69, 180, 0.4);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.98);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ffffff, #ffe4e1);
+            color: #ff69b4;
+            border: 2px solid #ff69b4;
+        }
+
+        .btn-no:hover {
+            background: linear-gradient(135deg, #fff0f5, #ffb6d9);
+            transform: scale(1.05);
+        }
+
+        /* Heart Explosion Effect */
+        .heart-explosion {
+            position: fixed;
+            font-size: 3rem;
+            pointer-events: none;
+            z-index: 100;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Large Heart for Celebration */
+        .large-heart {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px;
+            z-index: 200;
+            animation: growAndFade 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes growAndFade {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Kiss Effect */
+        .kiss {
+            position: fixed;
+            font-size: 4rem;
+            z-index: 150;
+            animation: kissMove 1.2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes kissMove {
+            0% {
+                transform: translateY(-100px) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Celebration Message */
+        .celebration-message {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            color: #ff69b4;
+            z-index: 180;
+            animation: messageAppear 0.5s ease-out forwards;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(255, 105, 180, 0.3);
+            pointer-events: none;
+        }
+
+        @keyframes messageAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 120;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+
+            .button-container {
+                gap: 15px;
+            }
+
+            body::before {
+                font-size: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .decorative-hearts {
+                font-size: 1.5rem;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decorative-hearts">💕 💕 💕</div>
+        <h1 class="title">Marry Me?</h1>
+        <p class="subtitle">Will you be my forever?</p>
+        
+        <div class="button-container">
+            <button class="btn btn-yes" id="yesBtn">❤️ Yes</button>
+            <button class="btn btn-no" id="noBtn">💔 No</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        let noClickCount = 0;
+
+        // Yes Button Click Handler
+        yesBtn.addEventListener('click', function() {
+            // Create large heart
+            const largeHeart = document.createElement('div');
+            largeHeart.className = 'large-heart';
+            largeHeart.textContent = '❤️';
+            document.body.appendChild(largeHeart);
+
+            // Remove after animation
+            setTimeout(() => largeHeart.remove(), 1500);
+
+            // Create celebration message
+            const message = document.createElement('div');
+            message.className = 'celebration-message';
+            message.textContent = '💕 YES! I LOVE YOU! 💕';
+            document.body.appendChild(message);
+            setTimeout(() => message.remove(), 2000);
+
+            // Create kiss effects
+            createKissEffects();
+
+            // Create heart explosions
+            createHeartExplosions();
+
+            // Create confetti
+            createConfetti();
+
+            // Disable buttons
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+
+            // Re-enable after celebration
+            setTimeout(() => {
+                yesBtn.disabled = false;
+                noBtn.disabled = false;
+            }, 3000);
+        });
+
+        // No Button Click Handler
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            noClickCount++;
+
+            // Get random position
+            const randomX = Math.random() * (window.innerWidth - 150);
+            const randomY = Math.random() * (window.innerHeight - 150);
+
+            // Move the button
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '11';
+
+            // Add slight animation to the move
+            noBtn.style.transition = 'all 0.3s ease';
+            
+            // Shrink slightly with each click
+            const scale = Math.max(0.5, 1 - (noClickCount * 0.1));
+            noBtn.style.transform = `scale(${scale})`;
+
+            // Optional: Show playful message
+            if (noClickCount === 1) {
+                showPlayfulMessage('Come on... 😊');
+            } else if (noClickCount === 2) {
+                showPlayfulMessage('You know you want to! 😉');
+            } else if (noClickCount === 3) {
+                showPlayfulMessage('Just say YES! 💕');
+            } else if (noClickCount >= 4) {
+                showPlayfulMessage('You can\'t escape me! 😄');
+            }
+        });
+
+        // Create Heart Explosions
+        function createHeartExplosions() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const heartCount = 20;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-explosion';
+                heart.textContent = '❤️';
+                document.body.appendChild(heart);
+
+                // Random angle
+                const angle = (i / heartCount) * Math.PI * 2;
+                const distance = 200 + Math.random() * 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+
+                // Remove after animation
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        // Create Kiss Effects
+        function createKissEffects() {
+            const kissPositions = [
+                { x: '20%', y: '20%' },
+                { x: '80%', y: '25%' },
+                { x: '15%', y: '70%' },
+                { x: '85%', y: '65%' }
+            ];
+
+            kissPositions.forEach((pos, index) => {
+                setTimeout(() => {
+                    const kiss = document.createElement('div');
+                    kiss.className = 'kiss';
+                    kiss.textContent = '💋';
+                    kiss.style.left = pos.x;
+                    kiss.style.top = pos.y;
+                    document.body.appendChild(kiss);
+
+                    // Remove after animation
+                    setTimeout(() => kiss.remove(), 1200);
+                }, index * 200);
+            });
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const confettiCount = 30;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = ['💕', '💖', '💗', '💓'][Math.floor(Math.random() * 4)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                confetti.style.animation = `confettiFall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+
+                // Remove after animation
+                setTimeout(() => confetti.remove(), (Math.random() * 2 + 2) * 1000);
+            }
+        }
+
+        // Confetti Animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                to {
+                    transform: translateY(${window.innerHeight + 100}px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Show Playful Message
+        function showPlayfulMessage(text) {
+            const message = document.createElement('div');
+            message.className = 'celebration-message';
+            message.textContent = text;
+            message.style.top = '20%';
+            message.style.fontSize = '1.8rem';
+            message.style.animation = 'messageAppear 0.5s ease-out forwards';
+            document.body.appendChild(message);
+
+            setTimeout(() => {
+                message.style.animation = 'messageFade 0.5s ease-in forwards';
+                setTimeout(() => message.remove(), 500);
+            }, 1500);
+        }
+
+        // Add message fade animation
+        const fadeStyle = document.createElement('style');
+        fadeStyle.textContent = `
+            @keyframes messageFade {
+                to {
+                    opacity: 0;
+                    transform: translateX(-50%) scale(0.5);
+                }
+            }
+        `;
+        document.head.appendChild(fadeStyle);
+    </script>
+</body>
+</html>
